@@ -1,0 +1,66 @@
+name: "🐛 Bug Report"
+description: File a bug report to help improve Bizearch.in
+title: "[BUG]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report an issue! Please provide as much detail as possible.
+  - type: input
+    id: version
+    attributes:
+      label: Platform Version or Commit SHA
+      description: What commit or version were you running?
+      placeholder: "e.g. main / commit 086e396"
+    validations:
+      required: false
+  - type: dropdown
+    id: portal
+    attributes:
+      label: Affected Portal / Component
+      description: Which portal or area had the issue?
+      options:
+        - "Discover (Public Search & Listings)"
+        - "Customer Portal (Account / Orders)"
+        - "Business Portal (Storefront / Ad Engine)"
+        - "Field Agent Portal (Referrals & Verification)"
+        - "Company Admin / Super Admin Portal"
+        - "Used Products C2C Marketplace"
+        - "Local Jobs Directory"
+        - "Emergency SOS Network"
+        - "Other / API"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug Description
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Step-by-step instructions to reproduce the behavior.
+      placeholder: |
+        1. Navigate to '...'
+        2. Click on '....'
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or Logs
+      description: Paste any screenshots or browser console logs if applicable.
+    validations:
+      required: false

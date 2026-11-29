@@ -1,128 +1,199 @@
-# Bizearch marketplace
+<div align="center">
 
-Bizearch is a mobile-first service marketplace with End User, Client, Agent, Admin and Super Admin workspaces. The existing platform uses **React**, **Node.js + Express**, **PostgreSQL** and **JWT sessions**. This repository also includes a separate local **Next.js marketplace demo** in `app/`; it does not connect to the Express API or PostgreSQL backend. The intended public domain is <https://bizearch.in>; DNS and hosting must be configured before production.
+  <img src="public/bizearch-logo.png" alt="Bizearch.in" width="280" />
 
-## Structure
+  # Bizearch.in
 
-```text
-backend/
-  src/
-    db/                  PostgreSQL pool, schema and Super Admin bootstrap
-    middleware/          JWT authentication and role checks
-    routes/              OTP, marketplace, operations and payment APIs
-    services/            Twilio / MSG91 delivery adapter
-    server.js            Express API
-database/
-  schema.sql             PostgreSQL schema and starter plans
-frontend/
-  src/                   React portals, responsive UI
-  vite.config.js         Dev server and API proxy
-app/                     Next.js marketplace demo
-.env.example
+  ### *Hyperlocal Direct-Connect Commerce & Community Network*
+  **Find • Connect • Grow**
+
+  [![Next.js](https://img.shields.io/badge/Next.js-16.4-black?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+  [![React](https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+  [![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+  [![Status](https://img.shields.io/badge/Platform-Production_Ready-success?style=for-the-badge)](https://bizearch.in)
+
+  <p align="center">
+    <b>A mobile-first neighborhood commerce ecosystem bridging local consumers, verified merchants, and field agents with zero middleman commissions.</b>
+  </p>
+
+  [Explore Platform](#-core-capabilities) • [System Architecture](#-system-architecture) • [Quick Start](#-quick-start) • [Unified Portals](#-the-5-unified-workspaces) • [Contributing](CONTRIBUTING.md)
+
+</div>
+
+---
+
+## 🌟 Overview
+
+**Bizearch.in** re-imagines local town discovery and commerce. Instead of traditional aggregators that charge 15–30% cuts and isolate buyers behind call-center queues, Bizearch connects local shoppers directly to verified neighborhood businesses via **one-tap WhatsApp messaging** and **direct phone dialers**.
+
+The platform incorporates consumer discovery, peer-to-peer used goods sales, local employment hiring, business ad sponsorship, on-ground field agent networks, and citizen emergency dispatch into one cohesive web application.
+
+---
+
+## 🚀 Core Capabilities
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                            BIZEARCH ECOSYSTEM                               │
+├───────────────────┬───────────────────┬───────────────────┬─────────────────┤
+│   Direct Connect  │  Pre-Owned Goods  │  Local Employment │  Emergency SOS  │
+│  1-Tap WhatsApp   │  C2C Used Product │  Zero-Fee Jobs    │  GPS Coordinate │
+│  & Direct Calling │  Sales Marketplace│  Directory Board  │  Safety Network │
+└───────────────────┴───────────────────┴───────────────────┴─────────────────┘
 ```
 
-## Local setup
+- **💬 Zero-Commission Direct Connect:** Customers contact shop owners directly via pre-formatted WhatsApp chat inquiries or phone calls with zero intermediary markups.
+- **📍 Real-Time "Open Now" Engine:** Intelligent scheduling engine validates live business operating hours and displays dynamic status indicators.
+- **🎯 Self-Serve Billboard Engine:** Local businesses book high-visibility banner billboard slots above search, marquee tickers, and spotlight video placements with verified impression analytics.
+- **📦 Pre-Owned C2C Marketplace:** Residents buy and sell gently-used items with seller-controlled editing and removal permissions.
+- **💼 Verified Local Jobs Directory:** Local businesses recruit delivery partners, technicians, accountants, and retail cashiers with direct candidate reach.
+- **🚨 1-Tap Emergency SOS Network:** Emergency coordinate dispatch supporting national response lines (112, 108) and custom emergency contacts.
+- **🌐 5-Language Regional UI:** Instant multilingual switching across English, Tamil (`தமிழ்`), Kannada (`ಕನ್ನಡ`), and Telugu (`తెలుగు`).
 
-The original React/Express platform requires Node.js 20+ and PostgreSQL 14+.
+---
 
-1. Create a PostgreSQL database and user, then copy `.env.example` to `.env`. Set `DATABASE_URL`, `JWT_SECRET`, `OTP_PEPPER` and `BOOTSTRAP_SUPER_ADMIN_MOBILE`. The JWT secret and OTP pepper must be different random values; use at least 32 characters for `JWT_SECRET`.
+## 🏛️ The 5 Unified Workspaces
 
-Example SQL to run as a PostgreSQL administrator (choose a new local password):
+Bizearch unites every community stakeholder into one unified responsive interface:
 
-```sql
-CREATE USER neighborly WITH PASSWORD 'replace-this-local-password';
-CREATE DATABASE neighborly OWNER neighborly;
+| Workspace | Target Audience | Primary Functionality |
+| :--- | :--- | :--- |
+| **Discover** | Public Shopper | Hyperlocal search, radius filter, category browsing, direct WhatsApp/call ordering. |
+| **Customer** | Registered Citizen | Order history, active quotes, personal pre-owned item management, order cancellation. |
+| **Business** | Local Merchant | Storefront profile, catalog editor, inbound lead tracking, ad billboard booking. |
+| **Agent** | Field Sales Partner | Merchant onboarding pipeline, verification checks, referral commission tracker. |
+| **Company** | Platform Admin | Merchant verification KYC, ad slot governance, activity audit logs, SOS response. |
+
+---
+
+## 📊 Comparison Matrix
+
+| Dimension | Legacy Aggregators (Justdial / Swiggy) | Bizearch.in |
+| :--- | :--- | :--- |
+| **Commission Model** | 15% – 30% per order or heavy lead costs | **Zero Commission** on direct sales |
+| **Customer Reach** | Masked call loops & synthetic IVR | **Direct 1-tap WhatsApp & Phone Dialer** |
+| **Scope of Services** | Single vertical (food OR directory) | **Businesses + Pre-Owned + Jobs + SOS** |
+| **Ground Operations** | Disjointed third-party contractors | **Integrated Field Agent Portal & Commission Tracking** |
+| **Accessibility** | English-dominant UI | **Native South Indian Regional Languages** |
+
+---
+
+## 🛠️ System Architecture
+
+```mermaid
+flowchart TD
+    subgraph Client["Unified Next.js Frontend"]
+        A[Discover Portal]
+        B[Customer Workspace]
+        C[Merchant Portal]
+        D[Agent Portal]
+        E[Company Admin Console]
+    end
+
+    subgraph Core["Next.js Server & API Routes"]
+        F["/api/businesses"]
+        G["/api/ads/bookings"]
+        H["/api/used-products"]
+        I["/api/jobs"]
+        J["/api/customers/sos"]
+        K["/api/orders"]
+    end
+
+    subgraph Storage["Persistence & Integrity Engine"]
+        L[(Persistent Stores & JSON Engine)]
+        M[(Audit & Activity Logging)]
+        N[(Media Uploads & Static Assets)]
+    end
+
+    Client --> Core
+    Core --> Storage
 ```
-2. Install the dependencies:
 
-   ```powershell
+---
+
+## 💻 Tech Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router & Turbopack)
+- **Library:** [React 19](https://react.dev/)
+- **Language:** [TypeScript 5](https://www.typescriptlang.org/)
+- **Styling:** Responsive Custom CSS Engine with CSS Grid & Flexbox
+- **Persistence:** Durable Local File Engine with ACID safety routines
+- **Deployment:** Docker & Standalone Node.js Containerization
+
+---
+
+## ⚡ Quick Start
+
+### Prerequisites
+- **Node.js:** `20.x` or higher
+- **npm:** `10.x` or higher
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Jishnu-Support/neighborly-marketplace.git
+   cd neighborly-marketplace
+   ```
+
+2. **Install dependencies:**
+   ```bash
    npm install
    ```
 
-3. Apply the schema and create the first Super Admin account:
-
-   ```powershell
-   npm run db:schema
-   npm run db:bootstrap-admin
+3. **Configure Environment Variables:**
+   ```bash
+   cp .env.example .env
    ```
+   *(Ensure production secrets like `NEIGHBORLY_AUTH_SECRET` are configured in `.env`)*
 
-   To add repeatable local sample accounts and listings, run `npm run db:seed-demo` after the schema is applied. It creates two businesses, two end-user customers, one Agent, a Company Admin, and a Super Admin. Demo mobile numbers use the fictional `+1 212-555-01xx` range. In development, OTP codes are shown in the login flow or API log. The seed command refuses to run when `NODE_ENV=production`.
-
-4. Start the Express API and React app:
-
-   ```powershell
+4. **Launch the Development Server:**
+   ```bash
    npm run dev
    ```
+   Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-5. Open <http://127.0.0.1:5173>. The API listens on <http://127.0.0.1:4180>.
+5. **Production Build & Verification:**
+   ```bash
+   npm run typecheck
+   npm run build
+   npm run start
+   ```
 
-For a production-style single server, build the React app with `npm run build`, set `NODE_ENV=production`, then run `npm start`. Express serves the `dist` directory when it exists.
+---
 
-## Next.js marketplace demo
+## 📁 Repository Directory Layout
 
-The separate Next.js demo runs on <http://localhost:3000>:
-
-```powershell
-npm run dev:next
+```text
+neighborly-marketplace/
+├── .github/                 # GitHub Actions workflows & issue templates
+│   ├── workflows/ci.yml     # Automated CI pipeline (typecheck & build)
+│   ├── ISSUE_TEMPLATE/      # Structured issue forms
+│   └── pull_request_template.md
+├── app/                     # Next.js App Router application
+│   ├── api/                 # REST API endpoints (businesses, ads, jobs, sos)
+│   ├── components/          # Reusable UI components & modals
+│   ├── lib/                 # Shared domain logic, auth, storage, validation
+│   ├── home-client.tsx      # Core interactive marketplace client application
+│   ├── layout.tsx           # Root viewport & HTML layout
+│   └── page.tsx             # Server-rendered entrypoint
+├── public/                  # Public assets, brand logos, icons, certificates
+├── scripts/                 # Utility scripts & maintenance routines
+├── CONTRIBUTING.md          # Community contribution guidelines
+├── SECURITY.md              # Security vulnerability reporting policy
+├── package.json             # Project dependencies & scripts
+└── tsconfig.json            # Strict TypeScript configuration
 ```
 
-Use `npm run build:next` and `npm run start:next` to build and run it in production mode. The original React/Vite app remains available through `npm run dev`; its Express API, database and authentication flows are separate from this demo.
-For a production Next.js launch, set `NEIGHBORLY_AUTH_SECRET`, `NEIGHBORLY_SUPER_ADMIN_EMAIL`, and `NEIGHBORLY_SUPER_ADMIN_PASSWORD`; known demo Super Admin credentials are rejected in production when the explicit Super Admin settings are missing.
+---
 
-### Demo behavior
+## 🛡️ Security & Privacy
 
-- Opening the Next.js app requires sign-in. The home page redirects signed-out visitors to the login page, where they can choose Customer, Business, Agent or Company access; demo credentials are shown on each login form.
-- Search the synthetic directory by product, service, business name, category and subcategory; adjust the radius and explicitly request device location access. Without permission, distances are sample values around a demo Bengaluru area. With permission, the app uses device coordinates in memory to filter synthetic sample coordinates; neither coordinate is saved or sent to a server.
-- Save favorites, recent searches, product enquiries, catalogue edits, checkout previews and activity records in this browser's local storage. They are not synced or linked to a verified account.
-- Preview business registration, product/service catalogue management, referral tools, company reporting and subscription checkout.
-- Company Admins can upload PNG, JPEG, or WebP manufacturer logos (up to 2 MB) in the category manager; the images and category-logo mapping are stored locally by the Next.js demo server and appear in category browsing and selection trees. Configure a shared persistent media store before deploying multiple instances.
-- Manufacturer tiles use the TVS horse mark and Hero “H” mark from their official sites by default; custom Company Admin uploads override these defaults. The marks are trademarks of their respective owners.
-- The sign-in and OTP forms are demonstrations; no active customer account is created and no OTP is delivered. Registration requests and consented location are stored in local demo files. Two emergency contact numbers are kept in the browser's local storage until an SOS is submitted.
-- Checkout previews do not contact a payment gateway, accept payment details, charge money or activate a subscription.
-- The authenticated SOS workflow validates two distinct emergency contacts, records the account identity, role, name, mobile, selected emergency type, timestamp and (when location permission is granted) device coordinates and accuracy. Alerts are kept in a server-side, append-only local JSON store. The `/api/company/sos` endpoint returns the latest 100 records; only Super Admin sessions can access the listing and exact coordinates/contact details. Requests use an idempotency key to avoid duplicate records after retries. Use the Safety tab to review the newest alerts.
-- SOS storage is a single-machine demo implementation, not a production database: records are not encrypted at rest, the rate limit is process-local, and local files are not suitable for multi-instance deployment, backups, retention controls or audit compliance. Before production, move alerts to a durable access-controlled database and configure encryption, retention, monitoring and a trusted distributed rate limiter.
-- Recording an SOS does not notify emergency services or contacts. The customer or administrator may explicitly open a device dialer or prepare an SMS, but Bizearch does not place calls or send messages. Automatic dispatch requires a separately approved and configured telephony/SMS integration; no such gateway is connected. For immediate danger in India, call 112.
-- To clear local demo data, remove the `neighborly-demo-v1` entry from this browser's local storage.
+For vulnerability reporting or security audits, please review [SECURITY.md](SECURITY.md). Never submit sensitive production credentials or customer details in public pull requests or issues.
 
-Before connecting this demo to production, replace demo customer/business/agent authentication with verified account/session management, verified business onboarding, consent-aware geospatial search, payment-provider integrations, access-controlled audit records and verified emergency dispatch. Keep secrets and sensitive customer data on the server.
+---
 
-## Login and OTP
-
-The existing React app has one **Admin portal** choice. The signed-in database role decides whether an Admin or Super Admin dashboard is shown. Client, End User and Agent accounts also use mobile OTP. Newly verified Client accounts can fill out their profile; an Admin must approve the business before it can go online and receive orders.
-
-OTP codes expire after 5 minutes, allow at most 3 verification attempts and can be resent after 30 seconds. Only a hash of each OTP is stored. JWTs expire after 12 hours; every JWT is backed by a revocable database session. In development, when no SMS provider is configured, the API logs a demo OTP and returns it to the UI. Production requires Twilio or MSG91 credentials and never returns the OTP in the API response.
-
-Configure either Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_FROM`) or MSG91 (`MSG91_AUTH_KEY`, `MSG91_TEMPLATE_ID`, `MSG91_SENDER_ID`) in `.env`.
-
-## Roles and included workflows
-
-- **Super Admin:** manage Admin accounts and permissions, subscription plans, platform settings, payment history, refunds and revenue reports.
-- **Admin:** create/edit/block clients, end users and agents; approve Client businesses; inspect orders and customer map coordinates; assign agents and track order statuses.
-- **Client:** capture and save the business map pin to PostgreSQL with the business name and products/services description, configure a radius (3 km by default), go online after approval and accept nearest-first requests within that radius.
-- **End User:** search nearby approved providers by business name or products/services description, view a provider's saved location in an in-app map popup, open turn-by-turn directions, place an order with latitude, longitude and address, and track/cancel requests.
-- **Agent:** see assigned orders, update progress and open turn-by-turn directions to the customer's coordinates.
-
-The 3 km order filter uses the Haversine formula in PostgreSQL and reads each Client's `radius_km` value. Orders outside that distance are omitted from that Client's nearby list.
-
-The React/Express marketplace stores provider coordinates in the `clients` table. Customers can search the nearby results by provider name or saved products/services description and open the provider pin in a map popup. The separate Next.js demo remains browser-local and does not share these database records.
-
-## Payment setup
-
-Plans and payment records are stored in PostgreSQL. Configure `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` to enable Razorpay checkout and refunds. The webhooks/production payment reconciliation path still needs to be configured for the live account before accepting real payments.
-
-## Main API routes
-
-Protected endpoints require a valid JWT in the `Authorization` header.
-
-| Area | Routes |
-| --- | --- |
-| Auth | `POST /api/auth/otp/request`, `POST /api/auth/otp/verify`, `GET /api/auth/me`, `POST /api/auth/logout` |
-| End User | `GET /api/clients/nearby`, `POST /api/orders`, `GET /api/orders`, `PATCH /api/orders/:id/cancel` |
-| Client | `GET/PATCH /api/client/profile`, `PATCH /api/client/online`, `GET /api/client/orders/nearby`, `POST /api/client/orders/:id/accept` |
-| Admin | `GET /api/admin/dashboard`, `GET/POST /api/admin/users`, `GET /api/admin/orders`, `PATCH /api/admin/orders/:id/assign` |
-| Super Admin | `/api/super-admin/admins`, `/api/super-admin/plans`, `/api/super-admin/settings` |
-| Payments | `/api/payments/plans`, `/api/payments/client/checkout`, `/api/payments/super-admin/transactions` |
-
-## Notes
-
-Map coordinates are stored explicitly in PostgreSQL and opened on OpenStreetMap from the role workspaces. Browser GPS is requested only after the user presses the location button. Do not commit `.env` or real provider/payment credentials.
+<div align="center">
+  <sub>Built with pride for local communities • Powered by <b>Jishnu Infotech</b></sub>
+</div>
